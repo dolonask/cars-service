@@ -8,7 +8,9 @@ import kg.megalab.cars_service.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class CarServiceImpl implements CarService {
@@ -50,5 +52,11 @@ public class CarServiceImpl implements CarService {
                 .stream()
                 .map(this::carToCarDto)
                 .toList();
+    }
+
+    @Override
+    public Set<Car> findAllByIds(List<Long> carIds) {
+        List<Car> cars = carRepo.findAllById(carIds);
+        return new HashSet<>(cars);
     }
 }
